@@ -1,0 +1,112 @@
+.game-story {
+  width: 88%;
+  margin: clamp(3rem, 9cqi, 6rem) auto 0;
+  overflow-wrap: break-word;
+}
+.game-story > * + * {margin-top: clamp(1.75rem, 5.1cqi, 3.75rem);}
+.game-story h2 {
+  margin-bottom: .5em;
+  font-size: clamp(1.65rem, 4.65cqi, 3rem);
+  letter-spacing: -.022em;
+}
+.story-prose {
+  width: 96%;
+  margin-inline: auto;
+  font-size: clamp(1rem, 2.35cqi, 1.5rem);
+  line-height: 1.68;
+}
+.story-prose p + p {margin-top: .85em;}
+.story-centered, .game-story h3 {text-align: center;}
+.game-story h3 {font-size: clamp(1.15rem, 2.65cqi, 1.7rem); font-weight: 400;}
+.story-frames {
+  display: grid;
+  grid-template-columns: var(--columns);
+  align-items: center;
+  gap: clamp(.5rem, 2.6cqi, 2rem);
+  width: var(--frame-width);
+  margin-inline: auto;
+}
+.story-frames :is(img, video) {width: 100%; height: auto; min-width: 0;}
+.story-player .story-frames {min-width: min(100%, 32rem);}
+.story-figure figcaption {
+  margin: .45em auto 0;
+  text-align: center;
+  line-height: 1.45;
+  font-size: clamp(.94rem, 1.9cqi, 1.2rem);
+}
+.story-figure + .story-figure {margin-top: clamp(1.4rem, 3.8cqi, 3.2rem);}
+.design-downloads {
+  width: 96%;
+  margin-inline: auto;
+  margin-bottom: 0;
+  padding: 0;
+  list-style: none;
+  font-size: clamp(1rem, 2cqi, 1.25rem);
+}
+.design-download {
+  display: grid;
+  grid-template-columns: auto auto minmax(0, 1fr);
+  align-items: center;
+  gap: .55em;
+  width: 100%;
+  min-height: 2.75rem;
+  padding: .5em 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  line-height: 1.4;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+.pdf-icon {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 2.5em;
+  height: 3.1em;
+  padding-top: .75em;
+  border-radius: .22em;
+  clip-path: polygon(0 0, calc(100% - .75em) 0, 100% .75em, 100% 100%, 0 100%);
+  background: linear-gradient(#f8f6f3 41%, #a82e35 41% 83%, #f8f6f3 83%);
+  color: white;
+  font-size: .65em;
+  font-weight: 600;
+  line-height: 1;
+}
+.pdf-icon::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: .75em;
+  height: .75em;
+  background: #b8b3ae;
+  border-bottom-left-radius: .1em;
+}
+.download-text {overflow-wrap: anywhere;}
+.download-dash, .download-prompt {color: #e5ccb0;}
+.download-prompt {margin-right: .25em;}
+.download-name {color: #f4f2ee;}
+.design-download:is(:hover, :focus-visible):not(:disabled) .download-prompt {
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+.design-downloads .design-download:focus-visible {outline: 2px solid #dac1a3; outline-offset: 2px;}
+.design-download:disabled {opacity: .7; cursor: wait;}
+.download-status:not(:empty) {display: block; color: #dedbd7; font-size: .94rem; margin-bottom: .5rem;}
+@container (max-width: 34rem) {
+  .game-story {width: 89%;}
+  .story-prose, .design-downloads {width: 100%;}
+  .download-name {display: block;}
+  .story-frames {width: 100%;}
+  .story-portrait:not(.story-group) .story-frames {width: 72%; max-width: 16rem;}
+  .story-group .story-frames {grid-template-columns: 1fr;}
+  .story-group.story-portrait .story-frames {grid-template-columns: repeat(2, minmax(0, 1fr));}
+  .story-group.story-portrait .story-frames > :nth-child(3):last-child {
+    grid-column: 1 / -1;
+    width: calc(50% - .25rem);
+    justify-self: center;
+  }
+}

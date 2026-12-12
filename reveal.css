@@ -1,0 +1,61 @@
+/* The reading sheet is fixed at the viewport top until it becomes scrollable. */
+#home .introduction[data-crossfading] .home-sheet {
+  visibility: visible;
+}
+#home .introduction[data-crossfading] .home-profile {
+  opacity: var(--layout-progress);
+}
+#home .introduction[data-crossfading] .home-sheet > :not(.home-profile) {
+  visibility: hidden;
+}
+@media (prefers-reduced-motion: no-preference) {
+  [data-reveal-state="pending"]:not(:focus-within) {
+    opacity: 0;
+    pointer-events: none;
+  }
+  [data-reveal-state="pending"]:not(:focus-within) * {
+    pointer-events: none;
+  }
+
+  [data-anim-a] {
+    --reveal-duration: 460ms;
+    --reveal-delay: 0ms;
+    --reveal-step-delay: 0ms;
+  }
+  [data-reveal-step="1"] { --reveal-step-delay: 135ms; }
+  [data-reveal-step="2"] { --reveal-step-delay: 270ms; }
+  [data-anim-a="role-film"] { --reveal-delay: 155ms; }
+  [data-anim-a="meter"] { --reveal-delay: var(--reveal-step-delay); }
+
+  [data-reveal-state="playing"]:not([data-anim-a="schools"]),
+  [data-anim-a="schools"][data-reveal-state="playing"] [data-reveal-step] {
+    animation: portfolio-reveal var(--reveal-duration) ease-out var(--reveal-delay) backwards;
+  }
+  [data-anim-a="schools"] [data-reveal-step] {
+    --reveal-delay: var(--reveal-step-delay);
+  }
+  [data-anim-a="toolkit"][data-reveal-state="playing"] [data-reveal-step] {
+    animation: portfolio-bounce 350ms ease-out calc(var(--reveal-duration) + var(--reveal-step-delay));
+  }
+  [data-anim-a="meter"][data-reveal-state="pending"] .skill-track i {
+    transform: scaleX(0);
+  }
+  [data-anim-a="meter"][data-reveal-state="playing"] .skill-track i {
+    animation: portfolio-meter 780ms ease-out calc(var(--reveal-delay) + var(--reveal-duration)) backwards;
+  }
+
+  @keyframes portfolio-reveal {
+    0% { opacity: 0; transform: translateY(12px) scale(.986); }
+    72% { opacity: 1; transform: translateY(-2px) scale(1.007); }
+    100% { opacity: 1; transform: none; }
+  }
+  @keyframes portfolio-bounce {
+    0%, 100% { transform: none; }
+    36% { transform: translateY(-5px) scale(1.027); }
+    68% { transform: translateY(1px) scale(.996); }
+  }
+  @keyframes portfolio-meter {
+    from { transform: scaleX(0); }
+    to { transform: scaleX(1); }
+  }
+}

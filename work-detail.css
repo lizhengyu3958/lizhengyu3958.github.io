@@ -1,0 +1,42 @@
+.work-detail {padding: 3px;}
+.work-cover {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: contain;
+  background: #101010;
+}
+.work-content {
+  width: 79%;
+  margin-inline: auto;
+  padding-block: clamp(2rem, 6.4cqi, 4.5rem) clamp(3.5rem, 8cqi, 6rem);
+}
+.work-content h1 {
+  font-size: clamp(1.85rem, 4.6cqi, 3.15rem);
+  letter-spacing: -.022em;
+  text-wrap: balance;
+}
+.work-prose {
+  max-width: 42em;
+  margin-top: clamp(1.25rem, 2.8cqi, 2rem);
+  font-size: clamp(1rem, 1.95cqi, 1.3rem);
+  line-height: 1.8;
+  overflow-wrap: break-word;
+}
+.work-prose p + p {margin-top: .85em;}
+.work-gallery {
+  display: grid;
+  gap: clamp(1.75rem, 5cqi, 4rem);
+  margin-top: clamp(2.5rem, 6cqi, 4.5rem);
+}
+.work-gallery :is(img, video) {
+  margin-inline: auto;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 84svh;
+  object-fit: contain;
+}
+@media (max-width: 650px) {
+  .work-content {width: 90%;}
+}

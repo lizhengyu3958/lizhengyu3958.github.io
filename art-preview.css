@@ -1,0 +1,63 @@
+.art-preview {
+  display: block;
+  position: relative;
+  isolation: isolate;
+  container-type: inline-size;
+  overflow: hidden;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: #212122;
+  color: white;
+  font: inherit;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 200ms cubic-bezier(.2,.75,.25,1);
+}
+
+.art-preview img {display: block;}
+.art-preview::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  box-shadow: inset 0 0 0 1px transparent;
+  transition: box-shadow 160ms ease-out;
+}
+.art-caption {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: clamp(3px, 2cqi, 8px);
+  padding: 3% 5%;
+  text-align: center;
+  text-wrap: balance;
+  background: rgb(9 9 11 / 71%);
+  backdrop-filter: blur(5px);
+  opacity: 0;
+  transition: opacity 160ms ease-out;
+}
+.art-caption strong {
+  font-size: clamp(1rem, 8cqi, 1.875rem);
+  font-weight: 600;
+  line-height: 1.1;
+}
+.art-description {font-size: clamp(.82rem, 5.4cqi, 1rem); line-height: 1.25; color: #edece9;}
+@container (max-width: 10.5rem) {
+  #character-sheet-caption, #combat-animation-caption {padding-inline: 3%;}
+  #combat-animation-title {font-size: .9375rem;}
+}
+.art-preview[data-preview-open] {transform: scale(1.025); z-index: 1;}
+.art-preview[data-preview-open] .art-caption {opacity: 1;}
+.art-preview[data-preview-open]::after {box-shadow: inset 0 0 0 2px #d6c6b2;}
+.art-preview:active {transform: scale(.985); transition-duration: 75ms;}
+.art-preview:active::after {box-shadow: inset 0 0 0 3px #f4e6d4;}
+@media (prefers-reduced-motion: reduce) {
+  .art-preview, .art-preview::after, .art-caption {transition: none;}
+  .art-preview[data-preview-open], .art-preview:active {transform: none;}
+}
