@@ -21,6 +21,9 @@
 
     function render(ms, interactive = true) {
       const readable = ms >= duration;
+      if (readable !== layer.hasAttribute("data-readable")) {
+        document.title = readable ? "ZHENGYU | Home" : "ZHENGYU | Intro";
+      }
       layer.hidden = ms <= shadeStart;
       layer.toggleAttribute("data-readable", readable);
       layer.toggleAttribute("data-crossfading", ms >= layoutStart && !readable);
