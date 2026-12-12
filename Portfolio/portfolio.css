@@ -108,9 +108,29 @@
   margin: clamp(3.5rem, 8cqi, 6rem) auto 0;
   text-align: center;
 }
-.home-resume figure {margin-top: clamp(1rem, 2.8cqi, 1.75rem);}
-.home-resume img {width: 100%; height: auto;}
-.home-resume figcaption {margin-top: clamp(.8rem, 1.8cqi, 1.2rem); color: #d1ceca;}
+.home-resume .resume-download {
+  display: block;
+  margin-top: clamp(1rem, 2.8cqi, 1.75rem);
+  color: #e5ccb0;
+  text-decoration: none;
+}
+.resume-download img {width: 100%; height: auto;}
+.resume-download figcaption {
+  margin-top: clamp(.8rem, 1.8cqi, 1.2rem);
+  text-decoration: underline;
+  text-decoration-color: #e5ccb080;
+  text-underline-offset: .2em;
+}
+.home-resume .resume-download:focus-visible {outline: 2px solid #e5ccb0; outline-offset: 6px;}
+.resume-download:is(:hover, :focus-visible) img {
+  box-shadow: 0 0 0 2px #e5ccb0, 0 .7rem 1.8rem #0009;
+}
+.resume-download:is(:hover, :focus-visible) figcaption {color: #fff; text-decoration-color: currentColor;}
+@media (prefers-reduced-motion: no-preference) {
+  .resume-download img {transition: transform 180ms ease, box-shadow 180ms ease;}
+  .resume-download figcaption {transition: color 180ms ease, text-decoration-color 180ms ease;}
+  .resume-download:is(:hover, :focus-visible) img {transform: translateY(-4px);}
+}
 .home-sheet,.projects-sheet,.game-sheet {padding-bottom: clamp(3.5rem,8%,6rem);}
 .site-footer {
   container-type: inline-size;
